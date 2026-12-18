@@ -123,6 +123,7 @@ t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '2212601716307510');
+fbq('init', '1449100090668675');
 fbq('track', 'PageView');
 </script>
 <noscript><img height="1" width="1" style="display:none"
@@ -227,11 +228,21 @@ src="https://www.facebook.com/tr?id=2212601716307510&ev=PageView&noscript=1"
 document.getElementById('y').textContent=new Date().getFullYear();
 document.querySelectorAll('.q button').forEach(b=>b.onclick=()=>b.parentNode.classList.toggle('on'));
 </script>
+<link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+<script src="https://assets.calendly.com/assets/external/widget.js" async></script>
 <script>
+(function(){var sent=false;
 document.querySelectorAll('a[href*="calendly.com"]').forEach(function(a){a.addEventListener('click',function(e){
 if(window.fbq){fbq('track','Purchase',{value:1,currency:'BRL',content_name:a.textContent.trim()});}
+if(window.Calendly){e.preventDefault();Calendly.initPopupWidget({url:a.href+location.search});return;}
 if(a.target!=='_blank'){e.preventDefault();var u=a.href;setTimeout(function(){location.href=u},400);}
 });});
+/* Agendamento concluido no Calendly -> evento Schedule */
+window.addEventListener('message',function(e){
+if(e.origin!=='https://calendly.com'||!e.data||e.data.event!=='calendly.event_scheduled'||sent)return;sent=true;
+var p=e.data.payload,u=(p&&p.event&&p.event.uri)||'',id='cal_'+(u?u.split('/').pop():Date.now());
+if(window.fbq){fbq('track','Schedule',{content_name:'Agendamento'},{eventID:id});}
+});})();
 </script>
 </body>
 </html>
