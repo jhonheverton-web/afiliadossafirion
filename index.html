@@ -258,7 +258,7 @@ if(a.target!=='_blank'){e.preventDefault();var u=a.href;setTimeout(function(){lo
 window.addEventListener('message',function(e){
 if(e.origin!=='https://calendly.com'||!e.data||e.data.event!=='calendly.event_scheduled'||sent)return;sent=true;
 var p=e.data.payload,u=(p&&p.event&&p.event.uri)||'',id='cal_'+(u?u.split('/').pop():Date.now());
-if(window.fbq){fbq('track','Schedule',{content_name:'Agendamento'},{eventID:id});}
+if(window.fbq){fbq('track','Schedule',{content_name:'Agendamento'},{eventID:id});fbq('trackSingleCustom','1449100090668675','calendy',{content_name:'Agendamento Safirion'},{eventID:'cly_'+id});}
 });})();
 </script>
 </body>
