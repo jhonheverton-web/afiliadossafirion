@@ -238,6 +238,8 @@ window.addEventListener('message',function(e){
 if(e.origin!=='https://calendly.com'||!e.data||e.data.event!=='calendly.event_scheduled'||sent)return;sent=true;
 var d=e.data.payload,u=(d&&d.event&&d.event.uri)||'',id='cal_'+(u?u.split('/').pop():Date.now());
 px('track','Schedule',{content_name:'Agendamento'},{eventID:id});px('trackSingleCustom','1449100090668675','calendy',{content_name:'Agendamento Safirion'},{eventID:'cly_'+id});
+/* passou no filtro de US$ 10 mil e agendou = lead qualificado */
+if(R.minimo==='Sim')px('trackSingleCustom','1449100090668675','Lead qualificado',{content_name:'Safirion agendamento'},{eventID:'slq_'+id});
 });})();
 </script>
 </body>
